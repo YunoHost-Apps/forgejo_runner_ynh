@@ -64,15 +64,6 @@ fi
 
 ynh_config_add --jinja --template="config.yml" --destination="$install_dir/config.yml"
 
-pushd "$install_dir"
-    ynh_hide_warnings ynh_exec_as_app "$install_dir/forgejo-runner" register \
-        --config "$install_dir/config.yml" \
-        --no-interactive \
-        --instance "$forge_url" \
-        --name "$runner_name" \
-        --token "$registration_token"
-popd
-
 #=================================================
 # START SYSTEMD SERVICE
 #=================================================
